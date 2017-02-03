@@ -46,7 +46,6 @@ Making methods like those, tells SpringBoot that our implementation will access 
 So we'll have this interface:
 
 public interface CustomerRepository extends MongoRepository<Customer, String> {
-
     public Customer findByFirstName(String firstName);
     public List<Customer> findByLastName(String lastName);
 }
@@ -80,3 +79,22 @@ SpringBoot actually creates a class that implements that interface. We don't hav
 No class is needed, we just need to define the "CustomerRepository" attribute and set the annotation @Autowired. This will tell SpringBoot to wire that attribute to contain a class implementing our interface.
 
 And that's all, that's a basic project you can use, just set up a Maven/Gradle project, download the dependencies and write those classes.
+
+##Properties
+In case you want MongoDB to operate under another configuration. Or if you're not using the default test database "test", you need to write configuration specifications. There's ways to do it with a .properties file, I'm gonna use a specific class, because for some reason defining the port as 27017 caused an InvalidCastException when moving from the String "27017" to the integer form.
+
+Class: 
+
+	@Configuration
+	@Primary
+	public class MyProperties extends MongoProperties {
+
+	    public MyProperties() {
+	        this.setDatabase("dataTest");
+	    }
+	}
+Annotations:
+ - @Configuration : indicates SpringBoot that this class contains configuration values
+ - @Primary : there's a basic config file which contains the default configuration for port, url and the like hidden in the framework (which will likely be valid for you) Since this class is overriding that configuration and allowing you to add different parameters, you need to indicate that this is the main configuration repository
+
+Search through the documentation should you need to add something else, but that example will work, or you can just use the basic database. NOTE: you only need to specify those parameters which are not default, like the database name.
