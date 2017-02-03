@@ -81,7 +81,7 @@ No class is needed, we just need to define the "CustomerRepository" attribute an
 And that's all, that's a basic project you can use, just set up a Maven/Gradle project, download the dependencies and write those classes.
 
 ##Properties
-In case you want MongoDB to operate under another configuration. Or if you're not using the default test database "test", you need to write configuration specifications. There's ways to do it with a .properties file, I'm gonna use a specific class, because for some reason defining the port as 27017 caused an InvalidCastException when moving from the String "27017" to the integer form.
+In case you want MongoDB to operate under another configuration. Or if you're not using the default test database "test", you need to write configuration specifications. There's ways to do it with a .properties file, xml, etc. I'm gonna use a specific class, because for some reason defining the port in the .properties as 27017 caused an InvalidCastException when moving from the String "27017" to the integer form. Yes, it was an example.
 
 Class: 
 
