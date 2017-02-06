@@ -41,6 +41,8 @@ Now, our interface inherits basic CRUD operations like `save(T)` to insert items
  - "findBy<some parameter in the entity>"
     - Like `findByFirstName(String firstName)`
 
+Be careful, sometimes you'll have an attribute that's usually written in all upper-case letters (like, for example, NIF of a person) Do not write a method like "findByNIF" because the framework won't know what attribute that belongs to. It's case-sensitive (I know, stupid)
+
 Making methods like those, tells SpringBoot that our implementation will access the database, and search the database for an entity that has the attribute "firstName" equal to the parameter.
 
 So we'll have this interface:
