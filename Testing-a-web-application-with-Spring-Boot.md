@@ -60,7 +60,7 @@ From this poin on is where the real testing starts, let's suppose the response i
 * **It is quite simple to follow** as we can simulate what we would do inside the web application resulting in more intuitive testing.
 * **It can end up beeing a real nightmare**: If the steps to take from the simulated user are quite complex or long you can end up having millions of objects that you used once to acess to other object, so i really recommend encadenate the methods obtaining the html elements that we really want to manage.
 * **Be carefull with testing**: The Spring Boot application needs to be deployed, so the test will fail if it is not. This causes problems to test with travis for example when you commit.
-* **Check that the methods mapping the urls are from a @Controller class** otherwise if it is a @RestControler the return page wont be html.
+* **Check that the methods mapping the urls are from a @Controller class** otherwise if it is a @RestControler the return page won't be html.
 
 
 #MockMvc
@@ -98,3 +98,8 @@ From here on the request is sent now we can:
 * **It is a great way to test when something is wrong with the http protocol**: we can get lots of information about the response with the `andDo(print())` method.
 * **It works even if the application is not deployed** so it can be easily used with travis for instance.
 * **There are lots of combinations of checks we can use** and can be found on the internet.
+* **Great in order to deal with JSON format responses** we are able to use xpaths too as checks.
+
+# Some interesting links
+* [Some examples of MockMvc with .andExpect(...)](http://www.programcreek.com/java-api-examples/index.php?api=org.springframework.test.web.server.MockMvc)
+* [htmlUnit (WebClient) Examples and more information](http://htmlunit.sourceforge.net/gettingStarted.html)
