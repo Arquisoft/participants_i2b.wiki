@@ -1,0 +1,65 @@
+#Introduction
+As we are using the Spring Boot framework we must be able to develop test taking adventage of all the resurces that spring can give us, that is why we are going to use two main tools:
+* WebClient
+* MockMvc
+
+#WebClient
+This class simulates a user using our web interface and interacts with the diferent html object encapsulating them into different classes that are all provided in the following package:
+`import com.gargoylesoftware.htmlunit.WebClient;`
+
+Let's provide a simple example in order to understand it easily:
+<body>
+
+    <div class="container">
+        <form id="Datos" class="form-signin" method="post" action="/user" modelAttribute="User">
+          <h2>Login</h2>
+            <input id="name" name="name" type="text" class="form-control" placeholder="Name" />
+            <input name="password" type="password" class="form-control" placeholder="Password" />
+                <button id="Enter" name="Enter" type="submit" value="enter" class="btn btn-block btn-primary btn-lg">Enter </button>
+                <button type="submit" formaction="/register" class="btn btn-block btn-success btn-lg">Register </button>
+        </form>
+
+    </div>
+
+As you can see, this html represent a fraction of a simple login page in html. Let's see how can we make use of the mentioned package in order to simmulate how the user interacts with it:
+
+		HtmlPage createMsgFromPage = webClient.getPage("http://localhost:8080/"); //1
+		HtmlForm form = createMsgFromPage.getHtmlElementById("Datos"); //2
+		HtmlTextInput summaryInput= createMsgFromPage.getHtmlElementById("name"); //3
+		summaryInput.setValueAttribute("Pepe"); //4
+		HtmlButton submit = form.getOneHtmlElementByAttribute("button", "type", "submit"); //5
+                HtmlPage newMessagePage = submit.click(); //6
+		
+		assertTrue(newMessagePage.getUrl().toString().endsWith("/info")); //7
+		String hola= newMessagePage.getElementById("Hola").getTextContent(); //8
+		assertTrue(hola.equals("Hola Pepe")); //9
+
+
+First things first: 
+1. We create an HtmlPage object that represents the html page that is ging to be return after we request the page by url making use of the webClient object.
+
+2. We find an element from all the page that corresponds with the Id "Datos". In this case we know in advance it is an form.
+
+3. Now we take the text input element indise the form by its id.
+
+4. We interact with the input element and write in there the "Pepe" String.
+
+5. Taking the submit button from the form element looking inside of it indicating the element name (the **Exact name** of the element not the attribute name of it) some attribute of it and the choosen attribute value. If more than one element fits this values, the first one is returned.
+
+6. We now simulate a click from the user in the button previously taken a new html page produced from compleating the form.
+
+From this poin on is where the real testing starts, let's suppose the response is an html page as simple as a paragraph returning an `"Hola "+ name of the user wrote earlier` then:
+
+7. We check that the end of the url is the correct one.
+
+8. We find the <p> element with that id (it is the one containing the mentioned string).
+
+9. And finally, we check that the message in that paragraph it is displayed as we wanted.
+
+## Conclusions and observations
+* **It is quite simple to follow** as we can simulate what we would do inside the web application resulting in more intuitive testing.
+* **It can end up beeing a real nightmare**: If the steps to take from the simulated user are quite complex or long you can end up having millions of objects that you used once to acess to other object, so i really recommend encadenate the methods obtaining the html elements that we really want to manage.
+* **Be carefull with testing**: The Spring Boot application needs to be deployed, so the test will fail if it is not. This causes problems to test with travis for example when you commit.
+
+
+
