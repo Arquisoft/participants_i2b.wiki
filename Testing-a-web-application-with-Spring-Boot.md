@@ -52,7 +52,7 @@ From this poin on is where the real testing starts, let's suppose the response i
 
 7-> We check that the end of the url is the correct one.
 
-8-> We find the <p> element with that id (it is the one containing the mentioned string).
+8-> We find the paragraph element with that id (it is the one containing the mentioned string).
 
 9-> And finally, we check that the message in that paragraph it is displayed as we wanted.
 
